@@ -1,0 +1,122 @@
+# Фонд Фертильности "Ферзь" (ФФФ) - Dependencies
+# Core web framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# Database
+asyncpg==0.29.0
+sqlalchemy[asyncio]==2.0.23
+alembic==1.13.0
+
+# Authentication & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+
+# Data validation
+pydantic==2.5.1
+pydantic-settings==2.1.0
+
+# HTTP client
+httpx==0.25.2
+aiofiles==23.2.1
+
+# Caching
+redis==5.0.1
+aioredis==2.0.1
+
+# Background tasks
+celery==5.3.4
+kombu==5.3.4
+
+# Telegram Bot (for Exchange Bot)
+python-telegram-bot==20.7
+aiogram==3.2.0
+
+# TON Integration (like the Boat Party system)
+tonsdk==1.0.17
+ton==0.25
+
+# Financial & Payment processing
+stripe==7.8.0
+paypal-checkout-serversdk==1.0.1
+
+# Medical data handling
+python-dateutil==2.8.2
+pytz==2023.3
+
+# Monitoring & Logging
+prometheus-client==0.19.0
+structlog==23.2.0
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-mock==3.12.0
+httpx==0.25.2
+
+# Development
+black==23.11.0
+flake8==6.1.0
+mypy==1.7.1
+pre-commit==3.5.0
+
+# Environment management
+python-dotenv==1.0.0
+
+# Excel/CSV export for medical reports
+openpyxl==3.1.2
+pandas==2.1.4
+
+# Image processing (for medical documents)
+Pillow==10.1.0
+
+# Encryption for sensitive medical data
+cryptography==41.0.8
+
+# Email notifications
+emails==0.6
+
+# QR codes for payment links
+qrcode[pil]==7.4.2
+
+# JWT handling
+PyJWT==2.8.0
+
+# Async database operations
+databases[postgresql]==0.8.0
+
+# Configuration management
+dynaconf==3.2.4
+
+# Rate limiting
+slowapi==0.1.9
+
+# CORS handling
+fastapi-cors==0.0.6
+
+# File upload handling
+python-magic==0.4.27
+
+# Timezone handling
+babel==2.13.1
+
+# API documentation
+fastapi-users==12.1.2
+
+# WebSocket support for real-time updates
+websockets==12.0
+
+# Medical data standards
+fhir-resources==7.0.2
+
+# Mana/Money exchange rate APIs
+requests==2.31.0
+ccxt==4.1.64  # Cryptocurrency exchange integration
+
+# Background scheduling
+apscheduler==3.10.4
+
+# Graph generation for analytics
+matplotlib==3.8.2
+plotly==5.17.0

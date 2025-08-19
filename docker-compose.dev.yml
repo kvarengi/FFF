@@ -1,0 +1,94 @@
+version: '3.8'
+
+services:
+  # Base de données PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    container_name: fff_postgres_dev
+    environment:
+      POSTGRES_DB: globalfertil_dev
+      POSTGRES_USER: fff_user
+      POSTGRES_PASSWORD: fff_dev_password
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d
+    networks:
+      - fff_network
+
+  # Cache Redis
+  redis:
+    image: redis:7-alpine
+    container_name: fff_redis_dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+    networks:
+      - fff_network
+
+  # API Backend (FastAPI)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: fff_backend_dev
+    environment:
+      - DATABASE_URL=postgresql://fff_user:fff_dev_password@postgres:5432/globalfertil_dev
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=fff_dev_secret_key_2024
+      - DEBUG=true
+      - ENVIRONMENT=development
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./uploads:/app/uploads
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - fff_network
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Frontend React
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: fff_frontend_dev
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+      - REACT_APP_ENVIRONMENT=development
+      - CHOKIDAR_USEPOLLING=true
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - fff_network
+    command: npm start
+
+  # Adminer pour la gestion DB
+  adminer:
+    image: adminer:latest
+    container_name: fff_adminer_dev
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    networks:
+      - fff_network
+
+volumes:
+  postgres_dev_data:
+  redis_dev_data:
+
+networks:
+  fff_network:
+    driver: bridge
